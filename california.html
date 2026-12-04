@@ -7,43 +7,31 @@
 </style></head><body data-mode="california"><div class="wrap"><header>Vim <span>+</span> Vigor Fitness</header><main><section><h1><span>Come </span><span>tour the </span><span>club.</span></h1><p class="intro">Visit our Riverside club, meet the team and get your questions answered.</p></section><section class="panel"><h2>Request a tour</h2><form id="tour"><p>Give us your name and email so our team can arrange your visit.</p><div class="links"><details><summary>Notice at Collection</summary>
 <p>Vim + Vigor Fitness uses your name and email to respond to your tour request. For ad referrals, the proposed advertising data includes the click ID, tour-request event and time. A Google click ID (gclid) goes to Google Ads. A Facebook or Instagram click ID (fbclid) is used to create Meta’s click identifier (fbc). Meta may also receive the page address and browser information. The proposed uploads exclude your name, email and form answers.</p>
 <p>The club would keep tour contact details while arranging your visit and following up, keep click IDs through the applicable conversion-matching and reconciliation period, and keep a privacy-choice record to honor your preference. You can opt out and still request a tour.</p>
-<p><a href="https://vnvfit.com/about/privacy-policy" target="_blank" rel="noopener noreferrer">Vim + Vigor Fitness Privacy Policy and privacy requests</a></p></details></div><label for="visitor">Name</label><input id="visitor" autocomplete="name" required><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><div class="consent"><h3>How we report ad referrals</h3><p>If you came from a Google, Facebook or Instagram ad, we can save its click ID with your request. We can then send the ID and the fact that you requested a tour to the company whose ad you clicked. Google or Meta can use this to measure results and decide who sees future ads.</p><p>For California adults, we do this unless you opt out. You can turn sharing off below or through Global Privacy Control.</p><label class="check"><input id="adult" type="checkbox">I am 18 or older (optional). Leave blank to request a tour with ad sharing off.</label></div><div class="links"><button type="button" id="opt" class="link">Do Not Sell or Share My Personal Information</button></div><p id="choice" class="status" role="status"></p><button class="cta" type="submit">Request my tour</button><p id="result" class="status" role="status"></p></form></section></main><footer class="note">Example form. Use sample details. This page simulates the tour request and advertiser report.</footer></div><script>
-const mode = document.body.dataset.mode;
+<p><a href="https://vnvfit.com/about/privacy-policy" target="_blank" rel="noopener noreferrer">Vim + Vigor Fitness Privacy Policy and privacy requests</a></p></details></div><label for="visitor">Name</label><input id="visitor" autocomplete="name" required><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><div class="consent"><h3>How we report ad referrals</h3><p>If you came from a Google, Facebook or Instagram ad, we can save its click ID with your request. We can then send the ID and the fact that you requested a tour to the company whose ad you clicked. Google or Meta can use this to measure results and decide who sees future ads.</p><p>For California adults, we do this unless you opt out. You can turn sharing off below or through Global Privacy Control.</p></div><div class="links"><button type="button" id="opt" class="link">Do Not Sell or Share My Personal Information</button></div><p id="choice" class="status" role="status"></p><button class="cta" type="submit">Request my tour</button><p id="result" class="status" role="status"></p></form></section></main><footer class="note">Example for an adult California visitor. Use sample details. The tour request and advertiser report are simulated.</footer></div><script>
 const get = id => document.getElementById(id);
 const privacyKey = 'vim-tour-example:ad-opt-out';
 let optedOut = false;
-let bannerAllowed = false;
 function blocked() {
   try { if (localStorage.getItem(privacyKey) === 'yes') optedOut = true; } catch {}
   return optedOut || navigator.globalPrivacyControl === true;
 }
 function refresh() {
   const off = blocked();
-  if (get('allow')) {
-    get('allow').disabled = off;
-    if (off && mode === 'checkbox') get('allow').checked = false;
-  }
   get('choice').textContent = off ? 'Ad sharing is off. You can still request your tour.' : '';
-  if (mode === 'banner') get('banner-status').textContent = off ? 'Ad sharing is off.' : bannerAllowed ? 'Ad sharing is on for this request.' : '';
 }
 function optOut() {
   optedOut = true;
-  bannerAllowed = false;
   try { localStorage.setItem(privacyKey, 'yes'); } catch {}
   get('result').textContent = '';
   refresh();
 }
 get('opt').addEventListener('click', optOut);
-if (mode === 'banner') {
-  get('allow').addEventListener('click', () => { bannerAllowed = !blocked(); refresh(); });
-  get('decline').addEventListener('click', optOut);
-}
 window.addEventListener('storage', refresh);
 window.addEventListener('pageshow', refresh);
 refresh();
 get('tour').addEventListener('submit', event => {
   event.preventDefault();
-  const eligible = !blocked() && (mode === 'checkbox' ? get('allow').checked : mode === 'banner' ? bannerAllowed : get('adult').checked);
+  const eligible = !blocked();
   let message = 'Ad sharing is off.';
   if (eligible) {
     const query = new URLSearchParams(location.search);
