@@ -1,50 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Riverside tour request | Vim + Vigor Fitness</title><style>
-:root { color-scheme:light; --ink:#20231f; --muted:#515750; --line:#d4d6cf; --accent:#a84025; }
-* { box-sizing:border-box }
-body { margin:0; background:#f6f5f1; color:var(--ink); font:16px/1.5 Inter,Arial,sans-serif }
-main { width:min(100%, 532px); margin:clamp(20px,7vh,72px) auto; padding:0 16px }
-article { background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(20px,5vw,38px); box-shadow:0 4px 24px #21241808 }
-header { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:18px }
-.brand { font-size:19px; letter-spacing:-.055em; font-weight:800 }
-.brand b { color:var(--accent) }
-.location,.foot { color:var(--muted); font-size:14px }
-h1 { margin:24px 0 4px; font-size:clamp(30px,5vw,38px); line-height:1.14; letter-spacing:-.055em }
-.intro { margin:0 0 22px; color:var(--muted) }
-label { display:block; font-weight:650; margin:13px 0 4px }
-input { width:100%; height:44px; border:1px solid #8e968b; border-radius:6px; padding:8px 12px; color:inherit; font:inherit; background:white }
-button,summary,a { font:inherit; color:inherit }
-button,summary { cursor:pointer }
-.privacy { margin:18px 0 15px; padding-top:14px; border-top:1px solid var(--line); font-size:14px }
-.privacy p { margin:0; color:var(--muted) }
-summary,.opt,.privacy a { text-decoration:underline; text-underline-offset:3px }
-summary { width:fit-content; font-weight:550; padding:6px 0 }
-.opt { display:block; background:transparent; border:0; text-align:left; padding:4px 0; min-height:30px; font-weight:550 }
-details[open] { margin-bottom:8px }
-details p { padding:5px 0 }
-button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
-.cta { width:100%; border:0; background:var(--ink); color:white; border-radius:6px; padding:12px; font-weight:700 }
-.cta:hover { background:#343a31 }
-.status:empty { display:none }
-.status:not(:empty) { margin:8px 0 0; border-left:2px solid #76906e; padding-left:10px; font-size:14px }
-.foot { margin:12px 3px; font-size:13px }
-@media (max-width:420px) {main{margin:12px auto;padding:0 10px}article{padding:18px}.privacy{margin:14px 0}header{padding-bottom:12px}h1{margin-top:18px}}
-</style></head><body><main><article aria-labelledby="title">
-<header><span class="brand">Vim <b>+</b> Vigor Fitness</span><span class="location">Riverside, CA</span></header>
-<h1 id="title">Request a club tour</h1>
-<p class="intro">Leave your details and we’ll email you to arrange a visit.</p>
-<form id="tour">
-<label for="visitor">Name</label><input id="visitor" autocomplete="name" required>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Riverside tour request | Vim + Vigor Fitness</title><style>
+:root{color-scheme:light;--blue:#0017c6;--electric:#dbe526;--ink:#151725;--muted:#515464;--line:#d5d8e2}
+*{box-sizing:border-box}body{margin:0;background:#f2f4fa;color:var(--ink);font:16px/1.45 Avenir,"Avenir Next",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}.bar{max-width:1090px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}.bar img{display:block;width:176px;height:auto}.preview{font-size:13px;color:var(--muted)}
+main{max-width:1090px;margin:32px auto;padding:0 28px}.layout{display:grid;grid-template-columns: .9fr 1.1fr;background:white;border:1px solid var(--line)}
+.club{background:var(--blue);color:white;display:flex;flex-direction:column}.club img{width:100%;height:clamp(210px,23vw,315px);object-fit:cover;display:block}.club-copy{border-top:5px solid var(--electric);padding:32px}.city{font-size:15px;margin:0 0 10px}.club h2{color:white;line-height:1.02;letter-spacing:-.055em;font-size:clamp(32px,4.8vw,65px);font-weight:900;margin:0 0 18px}.addr{margin:0}
+.form-panel{padding:clamp(20px,3vw,36px);min-width:0}h1{font-weight:900;line-height:1.1;font-size:clamp(27px,3.4vw,42px);letter-spacing:-.055em;margin:0 0 4px}.intro,.terms,.privacy p,.foot{color:var(--muted)}.intro{margin:0 0 18px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:700}label small{font-size:.85em;font-weight:400;color:var(--muted)}
+input:not([type=checkbox]){display:block;width:100%;min-width:0;height:42px;margin:4px 0 12px;border:1px solid #8790a3;border-radius:4px;padding:8px 10px;font:inherit;color:inherit}
+.sms{font-size:14px;padding:1px 0 12px}.sms label{display:flex;align-items:flex-start;gap:9px;font-weight:550}.sms input{accent-color:var(--blue);width:19px;height:19px;flex:none;margin:1px 0 0}.terms{margin:5px 0 0 28px}
+button,summary,a{font:inherit}button,summary{cursor:pointer}a,.opt,summary{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.privacy{border-top:1px solid var(--line);padding:8px 0 14px;font-size:14px}.privacy p{margin:5px 0 9px}summary{width:fit-content;font-weight:650;padding:4px 0}.opt{border:0;background:transparent;padding:4px 0;min-height:26px;text-align:left;font-weight:650}
+.cta{width:100%;background:var(--electric);color:#131512;border:0;border-radius:4px;padding:13px;font-weight:850}.cta:hover{background:#ced81a}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.status:empty{display:none}.status:not(:empty){margin:9px 0;padding-left:10px;border-left:3px solid var(--blue);font-size:14px}.foot{font-size:13px;margin:10px 0}
+@media(max-width:720px){main{max-width:530px;padding:0 12px;margin:12px auto}.bar{padding:13px 16px}.bar img{width:140px}.layout{display:flex;flex-direction:column}.club{display:grid;grid-template-columns:1fr 104px}.club img{grid-column:2;grid-row:1;height:100%;min-height:94px}.club-copy{grid-column:1;grid-row:1;border-top:none;border-left:4px solid var(--electric);padding:13px}.club h2{font-size:25px;margin:0 0 3px}.city,.addr{font-size:12px;margin:0}.form-panel{padding:19px 16px}.intro{font-size:15px}.terms{font-size:13px}.foot{font-size:12px}}
+</style></head><body>
+<header><div class="bar"><img src="assets/vim-vigor.svg" alt="Vim + Vigor Fitness" width="493" height="109"><span class="preview">Form preview</span></div></header>
+<main><div class="layout"><section class="club" aria-label="Club location"><img src="assets/canyon-crest.jpg" alt="The outdoor pool and pickleball courts at Canyon Crest"><div class="club-copy"><p class="city">Riverside, CA</p><h2>Canyon Crest<br>Athletic Club</h2><p class="addr">5225 Canyon Crest Dr. #18</p></div></section>
+<section class="form-panel" aria-labelledby="title"><h1 id="title">Request a club tour</h1><p class="intro">We’ll email you to arrange your visit.</p><form id="tour">
+<div class="names"><div><label for="first">First name</label><input id="first" autocomplete="given-name" required></div><div><label for="last">Last name</label><input id="last" autocomplete="family-name" required></div></div>
 <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="phone">Mobile phone <small id="phone-hint">(optional)</small></label><input id="phone" type="tel" autocomplete="tel" maxlength="32">
+<div class="sms"><label for="sms"><input type="checkbox" id="sms" aria-describedby="sms-terms"><span>I agree to receive recurring automated texts from Vim + Vigor Fitness about my tour, memberships and personal training offers at the number above.</span></label>
+<p class="terms" id="sms-terms">Optional for tours and purchases. Frequency varies. Message and data rates may apply. <strong>Reply STOP to opt out.</strong> Reply HELP for help. <a href="https://vnvfit.com/about/privacy-policy#consent" target="_blank" rel="noopener noreferrer">SMS terms &amp; privacy</a></p></div>
 <div class="privacy">
 <details><summary>Notice at Collection</summary>
-<p>Vim + Vigor Fitness uses your name and email to arrange your tour. For ad referrals, we associate the ad click ID with your request. Google Ads receives its own click ID. Meta receives its own click identifier for Facebook or Instagram referrals. The advertiser can use the conversion to measure results and decide who sees future ads.</p>
-<p>The proposed conversion includes the click ID, event and time. Meta may also receive the page address and browser information. Your name and email stay out of the ad report.</p>
+<p>Vim + Vigor Fitness uses your first name, last name and email to arrange your tour. If you give us a mobile number, we use it for texts only if you choose SMS. We would retain the consent wording, time and opt-out history to honor that choice. For ad referrals, we associate the ad click ID with your request. Google Ads receives its own click ID. Meta receives its own click identifier for Facebook or Instagram referrals. The advertiser can use the conversion to measure results and decide who sees future ads.</p>
+<p>The proposed conversion includes the click ID, event and time. Meta may also receive the page address and browser information. Your names, email, phone number, SMS choice and form entries stay out of the ad report.</p>
 <p>We keep contact details while arranging and following up on your visit, click IDs through conversion matching and reconciliation, and privacy preferences as needed to honor them. You can opt out below and still request a tour. We honor Global Privacy Control.</p>
 <p><a href="https://vnvfit.com/about/privacy-policy" target="_blank" rel="noopener noreferrer">Vim + Vigor Fitness Privacy Policy and privacy requests</a></p></details>
 <button type="button" id="opt" class="opt">Do Not Sell or Share My Personal Information</button>
 <p id="choice" class="status" role="status"></p></div>
 <button class="cta" type="submit">Request my tour</button><p id="result" class="status" role="status"></p>
-</form></article><p class="foot">California adult example. Tour requests and ad reports are simulated.</p></main><script>
+</form></section></div><p class="foot">Adult California example. Use sample details. Tour requests, texts and ad reports are simulated.</p></main><script>
 const get = id => document.getElementById(id);
 const privacyKey = 'vim-tour-example:ad-opt-out';
 let optedOut = false;
@@ -66,6 +53,21 @@ get('opt').addEventListener('click', optOut);
 window.addEventListener('storage', refresh);
 window.addEventListener('pageshow', refresh);
 refresh();
+const sms = get('sms');
+const phone = get('phone');
+function validatePhone() {
+  phone.required = sms.checked;
+  get('phone-hint').textContent = sms.checked ? '(required for texts)' : '(optional)';
+  const digits = phone.value.replace(/\D/g, '');
+  const valid = /^[+()\d.\s-]+$/.test(phone.value) && /^1?\d{10}$/.test(digits);
+  phone.setCustomValidity(sms.checked && !valid ? 'Enter a US mobile number to request text messages.' : '');
+}
+sms.addEventListener('change', validatePhone);
+phone.addEventListener('change', validatePhone);
+window.addEventListener('pageshow', validatePhone);
+phone.addEventListener('input', () => {
+  if (sms.checked) validatePhone();
+});
 get('tour').addEventListener('submit', event => {
   event.preventDefault();
   const eligible = !blocked();
@@ -78,6 +80,6 @@ get('tour').addEventListener('submit', event => {
     else if (google || meta) message = 'The conversion would be reported to ' + (google ? 'Google Ads.' : 'Meta.');
     else message = 'There is no ad click ID in this visit, so there is no advertiser report.';
   }
-  get('result').textContent = 'Tour request simulated. ' + message;
+  get('result').textContent = 'Tour request simulated. ' + (sms.checked ? 'SMS opt-in selected. ' : 'SMS is off. ') + message;
 });
 </script></body></html>
