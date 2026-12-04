@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Riverside tour request | Vim + Vigor Fitness | Sample</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#faf9f6;color:#111;font-family:Inter,Arial,Helvetica,sans-serif} .wrap{width:90%;max-width:1376px;margin:auto}header{padding:22px 0 25px;border-bottom:2px solid;font-size:clamp(24px,3vw,44px);font-weight:800;letter-spacing:-.065em}header span{color:#db4b35}main{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:clamp(32px,4vw,64px) 0 24px;align-items:start}h1{font-size:clamp(54px,10.5vw,162px);letter-spacing:-.085em;line-height:.88;margin:14px 0 36px;font-weight:850}h1 span{display:block}.intro{font-size:clamp(20px,2.35vw,36px);line-height:1.24;max-width:30ch;letter-spacing:-.035em}.panel{background:white;border:1px solid #a8a7a3;padding:clamp(20px,2.7vw,42px)}h2{font-size:clamp(30px,3.5vw,54px);line-height:1.03;letter-spacing:-.06em;margin:0 0 24px}label,h3{display:block;font-weight:700;font-size:1.12rem;margin:0 0 6px}input{font:inherit;width:100%;border:1px solid #858585;border-radius:2px;min-height:44px;padding:8px 12px;margin-bottom:18px}p{line-height:1.45;margin:0 0 15px}.links{display:grid;justify-items:start;gap:10px;margin:16px 0}button,summary,a{font:inherit;color:inherit}button,summary{cursor:pointer}.link,summary{text-decoration:underline;text-underline-offset:3px}.link{background:none;border:0;padding:0;text-align:left}summary{list-style:none}summary::-webkit-details-marker{display:none}details p{margin:10px 0 0;line-height:1.45}.cta{background:#111;color:white;font-weight:700;border:0;width:100%;padding:15px;margin-top:8px;font-size:1.12rem}.status:empty{display:none}.status{border-left:3px solid #bb4635;padding-left:12px;margin-top:12px}.note{font-size:.88rem;color:#555;margin:0 0 24px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a73b2d;outline-offset:3px}@media(max-width:760px){main{grid-template-columns:1fr;gap:18px}h1{font-size:clamp(54px,13vw,86px);margin:0 0 14px}h1 span{display:inline}.intro{font-size:20px}.panel{padding:22px 18px}}
+</style></head><body><div class="wrap"><header>Vim <span>+</span> Vigor Fitness</header><main><section aria-labelledby="headline"><h1 id="headline"><span>Come </span><span>tour the </span><span>club.</span></h1><p class="intro">Visit our Riverside club, meet the team and get your questions answered.</p></section>
+<section class="panel" aria-labelledby="request"><h2 id="request">Request a tour</h2><form id="tour"><label for="visitor">Name</label><input id="visitor" autocomplete="name" required><label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<h3>How we use your information</h3><p>We’ll email you about your tour. If you arrived through an ad, we may save the ad’s click ID with your request to understand which ads bring people to the club. For Facebook and Instagram ads, we may tell Meta that the click led to a tour request so it can improve which ads it shows.</p>
+<div class="links"><details><summary>Notice at Collection</summary><p>We use your name and email to arrange your visit. For ad measurement, we may keep the Google or Meta click ID with your inquiry in our customer relationship system. For Meta ads, we may share the Meta click ID, the tour-request event and its time, the page address, and browser information with Meta. You can opt out of ad sharing and still request a tour.</p><p><a href="https://vnvfit.com/about/privacy-policy" target="_blank" rel="noopener noreferrer">Vim + Vigor Fitness Privacy Policy</a></p></details><button type="button" id="opt" class="link">Do Not Sell or Share My Personal Information</button></div><p class="status" id="choice" aria-live="polite"></p><button class="cta" type="submit">Request my tour</button><p id="result" class="status" role="status"></p></form></section></main><footer class="note">Example landing page. Form submissions and privacy choices are simulated on this page.</footer></div><script>
+const form = document.querySelector('#tour');
+const choice = document.querySelector('#choice');
+let optedOut = navigator.globalPrivacyControl === true;
+function showChoice() {
+  choice.textContent = 'Ad sharing is off for this preview. You can still request a tour.';
+}
+if (optedOut) showChoice();
+document.querySelector('#opt').addEventListener('click', () => {
+  optedOut = true;
+  showChoice();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#result').textContent = optedOut
+    ? 'Preview complete. Your tour request would reach the club with ad sharing turned off.'
+    : 'Preview complete. On the live page, the club would follow up by email.';
+});
+</script></body></html>
