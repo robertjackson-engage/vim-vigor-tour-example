@@ -28,8 +28,8 @@ button,summary,a{font:inherit}button,summary{cursor:pointer}a,.opt,summary{color
 <p>The proposed conversion includes the click ID, event and time. Meta may also receive the page address and browser information. Your names, email, phone number, SMS choice and form entries stay out of the ad report.</p>
 <p>We keep contact details while arranging and following up on your visit, click IDs through conversion matching and reconciliation, and privacy preferences as needed to honor them. You can opt out below and still request a tour. We honor Global Privacy Control.</p>
 <p><a href="https://vnvfit.com/about/privacy-policy" target="_blank" rel="noopener noreferrer">Vim + Vigor Fitness Privacy Policy and privacy requests</a></p></details>
-<button type="button" id="opt" class="opt">Do Not Sell or Share My Personal Information</button>
-<p id="choice" class="status" role="status"></p></div>
+<p id="choice" role="status"></p>
+<button type="button" id="opt" class="opt">Do Not Sell or Share My Personal Information</button></div>
 <button class="cta" type="submit">Request my tour</button><p id="result" class="status" role="status"></p>
 </form></section></div><p class="foot">Adult California example. Use sample details. Tour requests, texts and ad reports are simulated.</p></main><script>
 const get = id => document.getElementById(id);
@@ -41,7 +41,9 @@ function blocked() {
 }
 function refresh() {
   const off = blocked();
-  get('choice').textContent = off ? 'Ad sharing is off. You can still request your tour.' : '';
+  const state = get('choice');
+  if (navigator.globalPrivacyControl === true) state.textContent = 'Ad sharing is off. Global Privacy Control is enabled.';
+  else state.textContent = off ? 'Ad sharing is off. You opted out.' : 'Ad sharing is on.';
 }
 function optOut() {
   optedOut = true;
